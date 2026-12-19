@@ -1,0 +1,87 @@
+=== 1. INTERNAL CA DISTANCE MATRICES (S, D, W, E) ===
+
+[A0ABV7GLV8] ['SER44', 'ASP115', 'TRP182', 'GLU186']
+  S:   0.00    8.52    8.61    6.72
+  D:   8.52    0.00   10.20   10.88
+  W:   8.61   10.20    0.00    6.37
+  E:   6.72   10.88    6.37    0.00
+
+[7NAK] ['SER567', 'ASP594', 'TRP638', 'GLU642']
+  S:   0.00    8.74    8.87    7.35
+  D:   8.74    0.00   11.60   12.03
+  W:   8.87   11.60    0.00    5.98
+  E:   7.35   12.03    5.98    0.00
+
+[7UXU] ['SER140', 'ASP167', 'TRP204', 'GLU208']
+  S:   0.00    9.20    9.25    7.03
+  D:   9.20    0.00   12.42   12.70
+  W:   9.25   12.42    0.00    6.45
+  E:   7.03   12.70    6.45    0.00
+
+=== 2. PROPER KABSCH SUPERPOSITIONS ===
+
+--- 7UXU (mobile) -> 7NAK (reference) ---
+[CA-only, 5 atoms] RMSD = 0.450 A | det(raw) = +1.000000 | det(R_proper) = +1.000000
+  SER140 <-> SER567: CA = 0.310 A | CA->CB angle =  14.55 deg
+  HIS141 <-> TYR568: CA = 0.513 A | CA->CB angle =   5.40 deg
+  ASP167 <-> ASP594: CA = 0.563 A | CA->CB angle =   2.42 deg
+  TRP204 <-> TRP638: CA = 0.407 A | CA->CB angle =   3.98 deg
+  GLU208 <-> GLU642: CA = 0.412 A | CA->CB angle =   4.17 deg
+[CA+CB, 10 atoms]  RMSD = 0.471 A | det(raw) = +1.000000 | det(R_proper) = +1.000000
+  SER140 <-> SER567: CA = 0.276 A | CB = 0.615 A | angle =  14.51 deg
+  HIS141 <-> TYR568: CA = 0.538 A | CB = 0.493 A | angle =   5.51 deg
+  ASP167 <-> ASP594: CA = 0.560 A | CB = 0.513 A | angle =   2.48 deg
+  TRP204 <-> TRP638: CA = 0.403 A | CB = 0.459 A | angle =   3.74 deg
+  GLU208 <-> GLU642: CA = 0.424 A | CB = 0.317 A | angle =   4.28 deg
+[Triangle inequality check on S/D/W/E CA distances]
+  S-D: |9.20 - 8.74| = 0.463 A <= 0.873 A -> PASS
+  S-W: |9.25 - 8.87| = 0.382 A <= 0.716 A -> PASS
+  S-E: |7.03 - 7.35| = 0.320 A <= 0.721 A -> PASS
+  D-W: |12.42 - 11.60| = 0.829 A <= 0.970 A -> PASS
+  D-E: |12.70 - 12.03| = 0.673 A <= 0.975 A -> PASS
+  W-E: |6.45 - 5.98| = 0.474 A <= 0.818 A -> PASS
+  OVERALL TRIANGLE INEQUALITY: PASS
+
+--- A0ABV7GLV8 (mobile) -> 7NAK (reference) ---
+[CA-only, 5 atoms] RMSD = 0.558 A | det(raw) = +1.000000 | det(R_proper) = +1.000000
+  SER44  <-> SER567: CA = 0.308 A | CA->CB angle =   8.89 deg
+  TYR45  <-> TYR568: CA = 0.114 A | CA->CB angle =   8.44 deg
+  ASP115 <-> ASP594: CA = 0.832 A | CA->CB angle =   7.90 deg
+  TRP182 <-> TRP638: CA = 0.669 A | CA->CB angle =  25.64 deg
+  GLU186 <-> GLU642: CA = 0.556 A | CA->CB angle =  21.80 deg
+[CA+CB, 10 atoms]  RMSD = 0.600 A | det(raw) = +1.000000 | det(R_proper) = +1.000000
+  SER44  <-> SER567: CA = 0.251 A | CB = 0.362 A | angle =   9.45 deg
+  TYR45  <-> TYR568: CA = 0.255 A | CB = 0.175 A | angle =   8.99 deg
+  ASP115 <-> ASP594: CA = 0.771 A | CB = 0.907 A | angle =   8.70 deg
+  TRP182 <-> TRP638: CA = 0.729 A | CB = 0.883 A | angle =  25.97 deg
+  GLU186 <-> GLU642: CA = 0.658 A | CB = 0.392 A | angle =  22.95 deg
+[Triangle inequality check on S/D/W/E CA distances]
+  S-D: |8.52 - 8.74| = 0.222 A <= 1.141 A -> PASS
+  S-W: |8.61 - 8.87| = 0.251 A <= 0.978 A -> PASS
+  S-E: |6.72 - 7.35| = 0.624 A <= 0.864 A -> PASS
+  D-W: |10.20 - 11.60| = 1.392 A <= 1.502 A -> PASS
+  D-E: |10.88 - 12.03| = 1.149 A <= 1.388 A -> PASS
+  W-E: |6.37 - 5.98| = 0.388 A <= 1.225 A -> PASS
+  OVERALL TRIANGLE INEQUALITY: PASS
+
+--- A0ABV7GLV8 (mobile) -> 7UXU (reference) ---
+[CA-only, 5 atoms] RMSD = 0.816 A | det(raw) = +1.000000 | det(R_proper) = +1.000000
+  SER44  <-> SER140: CA = 0.256 A | CA->CB angle =   7.79 deg
+  TYR45  <-> HIS141: CA = 0.401 A | CA->CB angle =   7.37 deg
+  ASP115 <-> ASP167: CA = 1.374 A | CA->CB angle =   5.80 deg
+  TRP182 <-> TRP204: CA = 0.910 A | CA->CB angle =  23.72 deg
+  GLU186 <-> GLU208: CA = 0.622 A | CA->CB angle =  22.44 deg
+[CA+CB, 10 atoms]  RMSD = 0.852 A | det(raw) = +1.000000 | det(R_proper) = +1.000000
+  SER44  <-> SER140: CA = 0.214 A | CB = 0.378 A | angle =   6.66 deg
+  TYR45  <-> HIS141: CA = 0.293 A | CB = 0.439 A | angle =   7.09 deg
+  ASP115 <-> ASP167: CA = 1.307 A | CB = 1.414 A | angle =   6.76 deg
+  TRP182 <-> TRP204: CA = 0.981 A | CB = 1.147 A | angle =  23.88 deg
+  GLU186 <-> GLU208: CA = 0.807 A | CB = 0.396 A | angle =  23.59 deg
+[Triangle inequality check on S/D/W/E CA distances]
+  S-D: |8.52 - 9.20| = 0.685 A <= 1.630 A -> PASS
+  S-W: |8.61 - 9.25| = 0.633 A <= 1.166 A -> PASS
+  S-E: |6.72 - 7.03| = 0.304 A <= 0.878 A -> PASS
+  D-W: |10.20 - 12.42| = 2.220 A <= 2.284 A -> PASS
+  D-E: |10.88 - 12.70| = 1.822 A <= 1.996 A -> PASS
+  W-E: |6.37 - 6.45| = 0.086 A <= 1.532 A -> PASS
+  OVERALL TRIANGLE INEQUALITY: PASS

@@ -1,0 +1,85 @@
+================================================================================================
+RUN: fold_2026_12_18_18_28.zip
+  model_0: pTM=0.83 ipTM=0.85 rank=0.91 pair_ipTM(Enz,Sub)=0.84 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=A(386aa) Sub=B(223aa, ...SMGG) | Cterm pLDDT=[76.89, 74.13, 72.72, 70.23]
+    OXT->ATPg=3.32A (GLY223.OXT<->ATP1.O2G) | N1->ATPg=26.64A | OXT->ARG100=2.77A | ARG100->ATPg=4.37A | GGFG(197-200)->ATPg=18.47A
+  model_1: pTM=0.83 ipTM=0.84 rank=0.9 pair_ipTM(Enz,Sub)=0.84 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=A(386aa) Sub=B(223aa, ...SMGG) | Cterm pLDDT=[74.39, 72.23, 71.12, 69.43]
+    OXT->ATPg=2.97A (GLY223.OXT<->ATP1.O1G) | N1->ATPg=29.21A | OXT->ARG100=2.75A | ARG100->ATPg=4.78A | GGFG(197-200)->ATPg=17.61A
+  model_2: pTM=0.84 ipTM=0.84 rank=0.9 pair_ipTM(Enz,Sub)=0.84 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=A(386aa) Sub=B(223aa, ...SMGG) | Cterm pLDDT=[73.69, 71.63, 71.72, 69.73]
+    OXT->ATPg=3.01A (GLY223.OXT<->ATP1.O3G) | N1->ATPg=27.89A | OXT->ARG100=2.48A | ARG100->ATPg=4.45A | GGFG(197-200)->ATPg=17.62A
+  model_3: pTM=0.82 ipTM=0.84 rank=0.9 pair_ipTM(Enz,Sub)=0.83 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=A(386aa) Sub=B(223aa, ...SMGG) | Cterm pLDDT=[75.19, 72.13, 71.02, 69.33]
+    OXT->ATPg=3.18A (GLY223.OXT<->ATP1.O1G) | N1->ATPg=27.11A | OXT->ARG100=2.48A | ARG100->ATPg=4.52A | GGFG(197-200)->ATPg=18.74A
+  model_4: pTM=0.83 ipTM=0.84 rank=0.9 pair_ipTM(Enz,Sub)=0.84 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=A(386aa) Sub=B(223aa, ...SMGG) | Cterm pLDDT=[74.69, 72.03, 71.52, 69.63]
+    OXT->ATPg=3.87A (GLY223.OXT<->ATP1.O1G) | N1->ATPg=29.04A | OXT->ARG100=2.71A | ARG100->ATPg=5.74A | GGFG(197-200)->ATPg=17.26A
+================================================================================================
+RUN: fold_2026_12_18_18_29.zip
+  model_0: pTM=0.94 ipTM=0.93 rank=0.94 pair_ipTM(Enz,Sub)=0.75 clash=0.0 | Pose=N-TERM_BACKWARD
+    Enz=A(386aa) Sub=B(4aa, ...GGGG) | Cterm pLDDT=[52.68, 53.35, 54.96, 48.94]
+    OXT->ATPg=11.03A (GLY4.OXT<->ATP1.O1G) | N1->ATPg=2.63A | OXT->ARG100=12.37A | ARG100->ATPg=4.94A
+  model_1: pTM=0.94 ipTM=0.92 rank=0.93 pair_ipTM(Enz,Sub)=0.73 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=A(386aa) Sub=B(4aa, ...GGGG) | Cterm pLDDT=[49.58, 51.45, 56.56, 53.94]
+    OXT->ATPg=4.99A (GLY4.OXT<->ATP1.O1G) | N1->ATPg=9.26A | OXT->ARG100=6.00A | ARG100->ATPg=3.83A
+  model_2: pTM=0.93 ipTM=0.92 rank=0.93 pair_ipTM(Enz,Sub)=0.72 clash=0.0 | Pose=N-TERM_BACKWARD
+    Enz=A(386aa) Sub=B(4aa, ...GGGG) | Cterm pLDDT=[51.18, 53.15, 55.96, 49.94]
+    OXT->ATPg=9.95A (GLY4.OXT<->ATP1.O3G) | N1->ATPg=4.12A | OXT->ARG100=6.82A | ARG100->ATPg=4.89A
+  model_3: pTM=0.93 ipTM=0.92 rank=0.93 pair_ipTM(Enz,Sub)=0.74 clash=0.0 | Pose=N-TERM_BACKWARD
+    Enz=A(386aa) Sub=B(4aa, ...GGGG) | Cterm pLDDT=[49.78, 52.05, 57.66, 51.24]
+    OXT->ATPg=8.76A (GLY4.OXT<->ATP1.O3G) | N1->ATPg=3.39A | OXT->ARG100=6.23A | ARG100->ATPg=4.60A
+  model_4: pTM=0.93 ipTM=0.91 rank=0.92 pair_ipTM(Enz,Sub)=0.71 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=A(386aa) Sub=B(4aa, ...GGGG) | Cterm pLDDT=[47.18, 49.05, 54.16, 50.84]
+    OXT->ATPg=4.37A (GLY4.OXT<->ATP1.O2G) | N1->ATPg=11.34A | OXT->ARG100=7.33A | ARG100->ATPg=5.53A
+================================================================================================
+RUN: fold_confirm_and_submit_job.zip
+  model_0: pTM=0.84 ipTM=0.83 rank=0.87 pair_ipTM(Enz,Sub)=0.82 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=B(386aa) Sub=A(187aa, ...SMGG) | Cterm pLDDT=[70.67, 70.11, 70.1, 67.56]
+    OXT->ATPg=3.33A (GLY187.OXT<->ATP1.O3G) | N1->ATPg=37.60A | OXT->ARG100=2.87A | ARG100->ATPg=5.44A | GGFG(161-164)->ATPg=17.49A
+  model_1: pTM=0.83 ipTM=0.83 rank=0.87 pair_ipTM(Enz,Sub)=0.83 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=B(386aa) Sub=A(187aa, ...SMGG) | Cterm pLDDT=[70.67, 69.11, 69.3, 66.46]
+    OXT->ATPg=3.16A (GLY187.OXT<->ATP1.O1G) | N1->ATPg=37.73A | OXT->ARG100=2.69A | ARG100->ATPg=4.70A | GGFG(161-164)->ATPg=18.12A
+  model_2: pTM=0.83 ipTM=0.83 rank=0.87 pair_ipTM(Enz,Sub)=0.82 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=B(386aa) Sub=A(187aa, ...SMGG) | Cterm pLDDT=[68.87, 66.81, 67.8, 66.06]
+    OXT->ATPg=2.83A (GLY187.OXT<->ATP1.O2G) | N1->ATPg=41.63A | OXT->ARG100=3.01A | ARG100->ATPg=4.37A | GGFG(161-164)->ATPg=17.93A
+  model_3: pTM=0.83 ipTM=0.82 rank=0.86 pair_ipTM(Enz,Sub)=0.82 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=B(386aa) Sub=A(187aa, ...SMGG) | Cterm pLDDT=[63.37, 65.91, 67.8, 65.86]
+    OXT->ATPg=2.97A (GLY187.OXT<->ATP1.O3G) | N1->ATPg=38.49A | OXT->ARG100=2.70A | ARG100->ATPg=5.13A | GGFG(161-164)->ATPg=17.57A
+  model_4: pTM=0.83 ipTM=0.83 rank=0.86 pair_ipTM(Enz,Sub)=0.82 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=B(386aa) Sub=A(187aa, ...SMGG) | Cterm pLDDT=[69.97, 66.71, 67.6, 65.46]
+    OXT->ATPg=2.21A (GLY187.OXT<->ATP1.O1G) | N1->ATPg=37.43A | OXT->ARG100=3.07A | ARG100->ATPg=3.61A | GGFG(161-164)->ATPg=18.69A
+================================================================================================
+RUN: fold_id163_b_ygic_ygib_dsmgg.zip
+  model_0: pTM=0.83 ipTM=0.84 rank=0.87 pair_ipTM(Enz,Sub)=0.84 clash=0.0 | Pose=NO_POCKET_INSERTION
+    Enz=B(386aa) Sub=A(183aa, ...TSSR) | Cterm pLDDT=[21.24, 18.25, 15.55, 16.73]
+    OXT->ATPg=35.01A (ARG183.OXT<->ATP1.O3G) | N1->ATPg=39.69A | OXT->ARG100=39.11A | ARG100->ATPg=4.59A | GGFG(161-164)->ATPg=18.11A
+  model_1: pTM=0.83 ipTM=0.84 rank=0.87 pair_ipTM(Enz,Sub)=0.84 clash=0.0 | Pose=NO_POCKET_INSERTION
+    Enz=B(386aa) Sub=A(183aa, ...TSSR) | Cterm pLDDT=[21.34, 18.35, 15.55, 16.93]
+    OXT->ATPg=32.41A (ARG183.OXT<->ATP1.O3G) | N1->ATPg=36.17A | OXT->ARG100=36.82A | ARG100->ATPg=4.26A | GGFG(161-164)->ATPg=18.13A
+  model_2: pTM=0.83 ipTM=0.84 rank=0.87 pair_ipTM(Enz,Sub)=0.83 clash=0.0 | Pose=NO_POCKET_INSERTION
+    Enz=B(386aa) Sub=A(183aa, ...TSSR) | Cterm pLDDT=[21.44, 18.25, 15.45, 17.13]
+    OXT->ATPg=35.05A (ARG183.OXT<->ATP1.O1G) | N1->ATPg=37.19A | OXT->ARG100=38.63A | ARG100->ATPg=4.44A | GGFG(161-164)->ATPg=17.53A
+  model_3: pTM=0.83 ipTM=0.84 rank=0.87 pair_ipTM(Enz,Sub)=0.83 clash=0.0 | Pose=NO_POCKET_INSERTION
+    Enz=B(386aa) Sub=A(183aa, ...TSSR) | Cterm pLDDT=[21.44, 18.45, 15.45, 16.93]
+    OXT->ATPg=33.21A (ARG183.OXT<->ATP1.O3G) | N1->ATPg=37.21A | OXT->ARG100=37.19A | ARG100->ATPg=3.18A | GGFG(161-164)->ATPg=18.50A
+  model_4: pTM=0.82 ipTM=0.83 rank=0.87 pair_ipTM(Enz,Sub)=0.83 clash=0.0 | Pose=NO_POCKET_INSERTION
+    Enz=B(386aa) Sub=A(183aa, ...TSSR) | Cterm pLDDT=[22.34, 19.05, 15.95, 17.13]
+    OXT->ATPg=32.16A (ARG183.OXT<->ATP1.O3G) | N1->ATPg=37.66A | OXT->ARG100=35.94A | ARG100->ATPg=4.99A | GGFG(161-164)->ATPg=17.16A
+================================================================================================
+RUN: fold_id163_c_yjfc_yjfm.zip
+  model_0: pTM=0.71 ipTM=0.84 rank=0.88 pair_ipTM(Enz,Sub)=0.83 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=B(387aa) Sub=A(212aa, ...HWGG) | Cterm pLDDT=[43.76, 46.83, 47.61, 53.55]
+    OXT->ATPg=3.42A (GLY212.OXT<->ATP1.O1G) | N1->ATPg=28.00A | OXT->ARG101=2.21A | ARG101->ATPg=5.18A
+  model_1: pTM=0.7 ipTM=0.83 rank=0.88 pair_ipTM(Enz,Sub)=0.83 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=B(387aa) Sub=A(212aa, ...HWGG) | Cterm pLDDT=[42.96, 44.83, 46.81, 52.25]
+    OXT->ATPg=2.53A (GLY212.OXT<->ATP1.O1G) | N1->ATPg=37.51A | OXT->ARG101=2.32A | ARG101->ATPg=4.49A
+  model_2: pTM=0.71 ipTM=0.83 rank=0.88 pair_ipTM(Enz,Sub)=0.83 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=B(387aa) Sub=A(212aa, ...HWGG) | Cterm pLDDT=[41.36, 45.03, 46.61, 51.75]
+    OXT->ATPg=3.00A (GLY212.OXT<->ATP1.O1G) | N1->ATPg=9.00A | OXT->ARG101=2.94A | ARG101->ATPg=4.82A
+  model_3: pTM=0.71 ipTM=0.83 rank=0.88 pair_ipTM(Enz,Sub)=0.83 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=B(387aa) Sub=A(212aa, ...HWGG) | Cterm pLDDT=[46.36, 49.73, 49.81, 55.15]
+    OXT->ATPg=3.43A (GLY212.OXT<->ATP1.O3G) | N1->ATPg=69.89A | OXT->ARG101=2.13A | ARG101->ATPg=4.03A
+  model_4: pTM=0.71 ipTM=0.83 rank=0.87 pair_ipTM(Enz,Sub)=0.82 clash=0.0 | Pose=C-TERM_IN_POCKET
+    Enz=B(387aa) Sub=A(212aa, ...HWGG) | Cterm pLDDT=[43.46, 45.73, 46.11, 51.65]
+    OXT->ATPg=3.14A (GLY212.OXT<->ATP1.O1G) | N1->ATPg=25.22A | OXT->ARG101=2.04A | ARG101->ATPg=4.29A

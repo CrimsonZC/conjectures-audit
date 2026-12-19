@@ -1,0 +1,4 @@
+=== PDB 7UKA (Chain A) Active-Site Anchors vs. ADP401 ===
+  ARG100.NH2   <-> ADP401.O3B   = 5.82 A
+  ASP102.OD2   <-> ADP401.O2A   = 3.11 A
+  GLU115.OE1   <-> ADP401.O2A   = 2.63 A
