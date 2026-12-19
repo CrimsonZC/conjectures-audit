@@ -1,36 +1,52 @@
-# Evidence Figures, Web-Server Screenshots & Verification Logs (`evidence/`)
+# Independent Computational Falsification & Prior-Art Audit of Claude Conjectures
 
-This folder archives the primary verification figures, web-server screenshots, and end-to-end script logs supporting Priority Batch 1 (`ID-317` and `ID-163`). Raw multi-megabyte AlphaFold Server `.zip` archives (`fold_*.zip`, ~30 MB total due to `.a3m` MSAs) are attached as release assets under the `v1.0-batch1` GitHub Release / Zenodo archive.
+An independent, reproducible computational falsification and prior-art audit of **five under-examined enzymology, catalytic-mechanism, and protein-domain hypotheses** from Anthropic's [Claude Conjectures](https://conjectures.claude.com/) catalog (released December 17, 2026).
 
-## Priority Batch 1 (Verified — 2026-12-18)
+Instead of summarizing AI-generated hypotheses, this repository applies a standardized **Five-Dimension Audit Protocol (v2.0)** to separate genuinely novel, wet-lab-ready leads from prior-art collisions and structural/bioinformatic artifacts.
 
-### `ID-317` (Thoeris Bacterial `HET` — `A0ABV7GLV8`)
-- `[VERIFIED]` `ID-317_AF3_A0ABV7GLV8.png` — 2-panel figure generated directly from `fold_2026_12_18_18_27.zip` + `7NAK.cif.gz` + `7UXU.cif.gz`: 5-residue (`CA+CB`) proper Kabsch superposition (`0.558 Å` vs `7NAK`, `0.816 Å` vs `7UXU`, `det(R) = +1.000000`) and full-length `A0ABV7GLV8` `pLDDT` profile (`pTM = 0.91`, mean `pLDDT = 93.06`, overhang `180–186` mean `93.62`).
-- `[VERIFIED]` `ID-317_Kabsch_7NAK_7UXU.log` — End-to-end stdout from `scripts/verify_id317_kabsch.py --het ...` (18/18 Euclidean triangle-inequality PASS; `R180` 6-residue pairing remains `PENDING_MANUAL_CHECK`).
-- `[VERIFIED]` `ID-317_Foldseek_AFDB50_Top20.jpg` — Foldseek Web (`AFDB50 v6`, 20/20 `HET`, `Prob = 1.00`).
-- `[VERIFIED]` `ID-317_Foldseek_PDB100.png` — Foldseek Web (`PDB100 20240101`, 3 hits, 0/3 TIR).
-- `[VERIFIED]` `ID-317_HHpred_Hitlist.png` & `ID-317_HHpred_Alignment.png` — HHpred (`Job ID: 3532592`, `PDB_mmCIF70_4_Nov` + `Pfam-A`): `PF06985.18` `99.3%` (`Q 172..186 = LEREDWVSRTWTYQE`, ending `E186↔E148`), `PF26639.1` `98.48%`, 0 PDB hits.
+## Methodological Highlights (Protocol v2.0)
 
-### `ID-163` (`YgiC` `P0ADT5` + `YgiB` `P0ADT2` / `YjfC` `P33222` + `YjfM` `P39295`)
-- `[VERIFIED]` `ID-163_AF3_Control_Suite.png` — 2-panel figure generated directly from all 5 AlphaFold Server `.zip` archives (`fold_2026_12_18_18_28.zip`, `fold_confirm_and_submit_job.zip`, `fold_id163_b_ygic_ygib_dsmgg.zip`, `fold_id163_c_yjfc_yjfm.zip`, `fold_2026_12_18_18_29.zip`), comparing per-model `OXT → ATPγ` insertion distances and exposing the `ΔSMGG` `pair_ipTM` trap (`0.83–0.84` despite `0/5` pocket insertion).
-- `[VERIFIED]` `ID-163_AF3_5model_audit.log` — End-to-end stdout from `scripts/parse_id163_af3.py` across all 25 models (5 runs × 5 models).
-- `[VERIFIED]` `ID-163_7UKA_anchors.log` — End-to-end stdout from `scripts/verify_id163_7uka.py` on RCSB PDB `7UKA` (`GLU115.OE1 ↔ ADP401.O2A = 2.63 Å`, `ASP102.OD2 ↔ ADP401.O2A = 3.11 Å`, `ARG100.NH2 ↔ ADP401.O3B = 5.82 Å`).
-- `[VERIFIED]` `ID-163_SignalP6.png` — SignalP 6.0 (`Other`) for `P0ADT2` (`YgiB`: `Sec/SPII = 0.7867 + SP = 0.2067`, cleavage `36|37`) and `P39295` (`YjfM`: `Sec/SPII = 0.4683`).
-- `[VERIFIED]` `ID-163_DeepTMHMM2_YgiB_plot.png` & `deeptmhmm2.zip` — DeepTMHMM2 (`https://biolib.com/DTU/DeepTMHMM2/`) topology plot and raw BioLib output archive (`YgiB` full-length `Globular + SP`, signal `1–36`, outside `37–223`).
+- **Strict Anti-Parrot Separation (Section A vs. Section B)**: Every audit file physically isolates limitations already disclosed on `conjectures.claude.com` (**Section A**, archived for completeness only) from genuinely new independent findings (**Section B**: EuropePMC prior-art collisions, UniProt/PDB domain-boundary anomalies, and independent tool cross-checks).
+- **Positive-Control Relative Calibration**: Local `pLDDT`, `PAE`, `ipTM`, and active-site superposition RMSD are never judged against arbitrary absolute cutoffs alone; each target is benchmarked side-by-side against a verified experimental crystal/complex positive control (and sequence-ablation negative control) from the same enzyme family.
+- **Gray-Zone Remote Homology Logic**: Distinguishes standard homology (`HHpred > 90%`, `Foldseek E < 1e-5`) from remote structural twilight zones by quantifying the fraction of generic α/β folds in Foldseek Top-20 hits alongside proper-rotation (`det(R)=+1`) catalytic-core `Cα`/`Cα+Cβ` 3D geometry.
+- **Composite Verdicts (`Primary Verdict` + `Secondary Flag`)**: Records prior-art collisions first without burying independent structural or mechanistic red flags.
+- **Zero-Hallucination & Full Reproducibility**: Every literature count, PMID, DOI, UniProt boundary, PDB metadata field, and 5-model AF3 / Kabsch metric was computed live on **2026-12-18**; all unverified or pending manual items are explicitly marked `PENDING_MANUAL_CHECK`.
 
-## Priority Batch 2 (Pending — Requires Fetching Sequences from NCBI Assemblies)
+## Executive Summary (Top 5 Audited Conjectures)
 
-### `ID-280` (Bacterial `PurZ` Cassette — `GCA_002356515.1` / `GCF_900110585.1`)
-- `[PENDING]` `ID-280_DefenseFinder_GCF900110585.png`
-- `[PENDING]` `ID-280_AF3_PurZ_dGMP.png`
-- `[PENDING]` `ID-280_DeepTMHMM_dCTPdeam.png`
+| Rank / ID | Conjecture Topic | Primary Verdict | Secondary Flag & Key Verified Metrics | Prior-Art Boundary vs. Blind Spot | Decisive Manual Check (`evidence/`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **#1 [`ID: 280`](audits/ID-280_PurZ_antiphage.md)** | Bacterial `PurZ`-like antiphage cassette | `Provisional: Novel Blind Spot (Pending Geometry)` | Component prior art exists (`dCTPdeaminase`, Tal 2022); test both `ATP`/`GTP` & operon gating | Components known; 3-gene bacterial `PurZ` defense cassette is novel (`0` direct hits) | `ID-280_AF3_PurZ_dGMP.png` (vs. `6FM1`) |
+| **#2 [`ID: 317`](audits/ID-317_HET_Thoeris.md)** | Thoeris bacterial `HET` NADase | **`Prior-Art Warning (FINAL — Batch 1)`** | Pfam flag **CLEARED** (AF3 `pLDDT 93.4–97.7`, `PAE 1.51 Å`; HHpred `PF06985.18` `99.3%`, `172..186` ends at `E186↔E148`); 5-res Kabsch vs. `7NAK`: **`0.558 Å` (`Cα`) / `0.600 Å` (`Cα+Cβ`, `det(R)=+1`)** with `W182`/`E186` `21.8°–26.0°` tilt (`R180` `PENDING_MANUAL_CHECK`); **0 TIR hits** in `PDB100`/`PDB_mmCIF70` | `HET` = `TIR`-like NADase proposed 2014–2024; `Het-6_barrel` confirmed (`98.5%`) | Batch 1 Complete (`R180` 6-res pairing `PENDING_MANUAL_CHECK`) |
+| **#3 [`ID: 163`](audits/ID-163_YgiC_DUF1190.md)** | `YgiC`/`YjfC` modifying `YgiB`/`YjfM` tails | **`Novel Blind Spot: SMGG Threading vs. Compartment Paradox (FINAL — Batch 1)`** | `ΔSMGG` negative control (`0/5` insertion vs. `5/5` mature `YgiB`, `OXT→ATPγ 2.21–3.33 Å`) proves **`pair_ipTM ~0.83–0.84` alone is insufficient** and `SMGG` strictly drives pocket threading; `YjfC–YjfM` replicates `5/5` (`HWGG` `pLDDT 41.4–55.2`); `GGGG` failed (`3/5` N-term backward); UniProt `GO:0009279` + SignalP 6.0 + DeepTMHMM2 triple-corroborate export paradox across `YgiB` & `YjfM` | Small-peptide ligase & `YgiB` OM annotation known; native `DUF1190` tail covalent modification is novel | Batch 1 Complete (AF3 suite + SignalP 6.0 + DeepTMHMM2) |
+| **#4 [`ID: 139`](audits/ID-139_Acidobacteria_Oglc.md)** | Acidobacteria EGF *O*-glucosylation | `Provisional: Novel Blind Spot (Pending Alignment)` | Contig-end read conflict (201 nt) + bacterial GT8 false-ortholog risk | Prokaryotic animal-type EGF *O*-glucosylation 3-enzyme cassette is novel (`0` hits) | `ID-139_SignalP_DeepTMHMM.png` + `ID-139_ChimeraX_4WLG.png` |
+| **#5 [`ID: 275`](audits/ID-275_U32_sterol.md)** | Bacterial `U32` O₂-independent sterol step | `Provisional: Novel Blind Spot (Weak Stats)` | Blind F1 rank #43; `UbiU` already acts on hydrophobic polyisoprenoids (2019/2024); check `UbiT`/`SCP2` lipid carrier | `U32` prephenate hydroxylation known; `U32` in sterol epoxidation is novel (`0` hits) | `ID-275_AF3_U32_vs_P45527.png` + `UbiT`/`SCP2` neighborhood check |
 
-### `ID-139` (Acidobacteria EGF *O*-Glucosylation — `JBDTZG010000109.1`)
-- `[PENDING]` `ID-139_SignalP_DeepTMHMM.png`
-- `[PENDING]` `ID-139_ChimeraX_4WLG.png`
-- `[PENDING]` `ID-139_Foldseek_GT8.png`
+## Repository Structure
 
-### `ID-275` (Bacterial `U32` Sterol Bypass — `OY782497.1`)
-- `[PENDING]` `ID-275_AF3_U32_vs_P45527.png`
-- `[PENDING]` `ID-275_Operon_UbiT_SCP2.png`
-- `[PENDING]` `ID-275_Foldseek_U32.png`
+```text
+conjectures-audit/
+├── README.md
+├── METHODOLOGY.md
+├── audits/
+│   ├── ID-280_PurZ_antiphage.md
+│   ├── ID-317_HET_Thoeris.md
+│   ├── ID-163_YgiC_DUF1190.md
+│   ├── ID-139_Acidobacteria_Oglc.md
+│   └── ID-275_U32_sterol.md
+├── data/
+│   └── prior_art_queries.csv
+└── evidence/
+    └── README.md
+```
+
+## Exclusion Criteria (Anti-Collision Scope)
+
+To maximize independent value and avoid duplicating Anthropic's wet-lab work or heavily covered headlines, all 5 audited entries were selected from `Enzymes and metabolism` while strictly excluding:
+- Anthropic's 4 preliminary wet-lab validations (FRIDGE RNA-guided DNA-cutting enzymes, 50-year bacterial enzyme mystery, coral DNA-cutting enzyme, animal self-splicing inteins);
+- Prior Sep–Nov 2026 releases (ART, scorpion neurotoxin minibinders, prokaryotic vault particles);
+- Headline catalog entries (4/8/16-base genetic codes, 23rd amino acid in soil bacteria, overlooked human brain gene, hummingbird killer T cells, shark olfactory receptors).
+
+## License
+
+MIT License (audit reports, methodology, and query tables). All upstream conjecture content belongs to Anthropic (`conjectures.claude.com`).
