@@ -1,5 +1,5 @@
 # Independent Computational Falsification & Prior-Art Audit of Claude Conjectures
-https://github.com/CrimsonZC/conjectures-audit/edit/main/README.md
+https://doi.org/10.5281/zenodo.25403320
 An independent, reproducible computational falsification and prior-art audit of **five under-examined enzymology, catalytic-mechanism, and protein-domain hypotheses** from Anthropic's [Claude Conjectures](https://conjectures.claude.com/) catalog (released December 17, 2026).
 
 Instead of summarizing AI-generated hypotheses, this repository applies a standardized **Five-Dimension Audit Protocol (v2.0)** to separate genuinely novel, wet-lab-ready leads from prior-art collisions and structural/bioinformatic artifacts.
